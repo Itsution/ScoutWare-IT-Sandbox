@@ -181,7 +181,7 @@
             <a href="">Home</a>
             <a href="#features">Features</a>
             <a href="./dashboard.php">Dashboard</a>
-            <a href="" class="login">Login</a>
+            <a href="./login.php" class="login">Login</a>
             
         </div>
     </nav>
