@@ -26,7 +26,7 @@
             margin: 100px auto;
             padding: 20px;
             background-color: white;
-            border-radius: 8px;
+            border-radius: 10px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         }
 
@@ -52,16 +52,20 @@
 
         .btn-primary {
             width: 100%;
-            padding: 10px;
+            padding: 14px;
+            margin-top: 10px;
             background-color: #031d14;
+            border: 2px solid #031d14;
             color: white;
-            border: none;
             border-radius: 4px;
             cursor: pointer;
         }
 
         .btn-primary:hover {
-            background-color: #1b63bc;
+            transition: all 0.2s ease-in-out;
+            border: 2px solid #031d14;
+            background-color: #ffffff;
+            color: #031d14;
         }
 
         .text-center {

@@ -182,8 +182,6 @@
             <a href="#features">Features</a>
             <a href="./dashboard.php">Dashboard</a>
             <a href="./login.php" class="login">Login</a>
-            <a href="./register.php" class="daftar">Register</a>
-            
         </div>
     </nav>
     
