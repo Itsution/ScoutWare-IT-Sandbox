@@ -1,6 +1,12 @@
 <footer>
     <div class="footer">
-        <p class="hak-cipta">&copy; scoutware it official, no fake fake;</p>
+        <div class="footer-brand">
+            <span> ScoutWare IT</span>
+            <p>&copy; ScoutWare IT official, IT infrastructure by <b>Xiao Think</b>;</p>
+        </div>
+        <div class="contact">
+            <a href="https://github.com/Itsution/">Github</a>
+            <a href="https://www.linkedin.com/in/syafiq-mughni-324901351/">LinkedIn</a>
+        </div>
     </div>
-    
 </footer>

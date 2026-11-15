@@ -240,16 +240,16 @@
         }
         .dashboard-btn a {
             text-decoration: none;
-            color: black;
-            background-color: white;
+            color: #ffffff;
+            background-color: #031d14;
             border-radius: 8px;
             padding: 15px 40px;
-            border: 2px solid #031d14;
+            border: 2px solid #ffffff;
         }
         .dashboard-btn a:hover {
-            color: white;
-            border: 2px solid white;
-            background-color: #031d14;
+            color: #000000;
+            border: 2px solid #031d14;
+            background-color: #ffffff;
         }
         .about {
             display: flex;
@@ -491,7 +491,6 @@
     <footer>
         <div class="footer">
             <div class="footer-brand">
-                <i class="fa fa-shield-cat"></i>
                 <span> ScoutWare IT</span>
                 <p>&copy; ScoutWare IT official, IT infrastructure by <b>Xiao Think</b>;</p>
             </div>

@@ -4,98 +4,205 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <title>Daftar - ScoutWare IT</title>
     <style>
         body {
             font-family: Arial, Helvetica, sans-serif;
-            width: 100%;
-            height: 100%;
+            min-height: 100vh;
             margin: 0;
         }
 
-        .daftar-card {
-            max-width: 400px;
-            margin: 100px auto;
-            padding: 20px;
-            background-color: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        .auth-container {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #fff;
+            overflow: hidden;
         }
 
-        .daftar-card h2 {
+        .auth-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 55px 70px 35px;
+        }
+
+        .auth-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #031d14;
+        }
+
+        .auth-logo i {
+            font-size: 27px;
+        }
+
+        .auth-logo h3 {
+            font-size: 21px;
+        }
+
+        .auth-content {
+            width: 100%;
+            max-width: 420px;
+            margin: 40px auto;
+        }
+
+        .auth-content h2 {
+            font-size: 28px;
+            color: #031d14;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 25px;
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #f1f2f2;
+            padding: 4px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .auth-tabs a {
+            text-decoration: none;
             text-align: center;
-            margin-bottom: 20px;
+            padding: 12px;
+            font-size: 14px;
+            color: #777;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .auth-tabs a.active {
+            background: white;
+            color: #031d14;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
         }
 
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: 18px;
         }
 
         .form-group label {
             display: block;
-            margin-bottom: 5px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
         }
 
-        .form-control {
+        .form-group input {
             width: 100%;
-            padding: 10px;
-            box-sizing: border-box;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            outline: none;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #031d14;
+            box-shadow: 0 0 0 3px rgba(3,29,20,0.06);
+        }
+
+        .form-group input::placeholder {
+            color: #aaa;
         }
 
         .btn-primary {
             width: 100%;
-            padding: 10px;
-            background-color: #031d14;
+            padding: 16px;
+            background: #031d14;
             color: white;
             border: none;
-            border-radius: 4px;
+            border-radius: 10px;
+            border: 2px solid #ffffff;
+            font-size: 14px;
+            font-weight: 600;
             cursor: pointer;
+            transition: 0.3s;
         }
 
         .btn-primary:hover {
-            background-color: #1b63bc;
+            background: #ffffff;
+            color: #031d14;
+            border: 2px solid #031d14;
         }
 
-        .text-center {
+        .auth-footer {
             text-align: center;
+            color: #999;
+            font-size: 12px;
+            line-height: 1.7;
         }
 
-        .text-center a {
-            color: #1b63bc;
-            text-decoration: none;
-        }
-
-        .text-center a:hover {
-            text-decoration: underline;
+        .auth-right {
+            background-image: url('./assets/img/background-tech.jpg');
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            color: #ffffff;
         }
     </style>
 </head>
 
-<body class="daftar-page">
-    <div class="daftar-card">
-        <h2>Daftar di ScoutWare IT</h2>
+<body>
+    <div class="auth-container">
+        <div class="auth-left">
+            <div class="auth-logo">
+                <i class="fa-solid fa-shield-cat"></i>
+                <h3>ScoutWare IT</h3>
+            </div>
+            <div class="auth-content">
+                <h2>Create Account</h2>
+                <p class="subtitle">Buat akun untuk mulai menggunakan ScoutWare IT.</p>
+                <div class="auth-tabs">
+                    <a href="login.php">Sign In</a>
+                    <a href="register.php" class="active">Sign Up</a>
+                </div>
+                <form method="POST" action="dashboard.php">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="nama"
+                            required placeholder="Masukkan nama lengkap">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" name="email"
+                            required placeholder="Masukkan email">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" name="password"
+                            required placeholder="Buat password">
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        Create Account
+                    </button>
+                </form>
+            </div>
+            <div class="auth-footer">
+                <p>
+                    Bergabunglah bersama ScoutWare IT untuk
+                    mengelola perangkat dan jaringan dengan lebih praktis.
+                </p>
+            </div>
+        </div>
 
-        <form method="POST" action="">
-            <div class="form-group">
-                <label>Nama Lengkap</label>
-                <input type="text" name="nama" class="form-control" required placeholder="Cth: Syafiq">
-            </div>
-            <div class="form-group">
-                <label>Email</label>
-                <input type="email" name="email" class="form-control" required placeholder="admin@inventaris.local">
-            </div>
-            <div class="form-group">
-                <label>Password</label>
-                <input type="password" name="password" class="form-control" required placeholder="••••••••">
-            </div>
-            <div class="form-group">
-                <label>Konfirmasi Password</label>
-                <input type="password" name="konfirmasi_password" class="form-control" required placeholder="••••••••">
-            </div>
-            <button type="submit" class="btn-primary">Daftar</button>
-        </form>
-        <p class="text-center">Sudah punya akun? <a href="login.php">Masuk di sini</a></p>
+        <div class="auth-right"></div>
     </div>
-</body>
 
+</body>
 </html>

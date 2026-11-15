@@ -219,15 +219,38 @@ header hr {
 }
 
 /* FOOTER */
-.footer {
-    height: auto;
-    background-color: #e1eae7;
-    box-sizing: border-box;
-    padding: 15px 30px;
-    width: 100%;
+footer {
+    background-color: #031d14;
 }
 
-.hak-cipta {
-    font-size: large;   
-    color: #031d14;
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+}
+
+.footer-brand {
+    padding-left: 40px;
+    display: flex;
+    align-items: center;
+}
+
+.footer span {
+    color: white;
+    font-weight: 600;
+    padding-left: 6px;
+    padding-right: 40px;
+}
+
+.footer p {
+    color: white;
+}
+
+.footer .contact a {
+    text-decoration: none;
+    color: white;
+    padding: 10px;
+    font-weight: 600;
+    cursor: pointer;
 }
