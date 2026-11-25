@@ -2,7 +2,7 @@
     <div class="footer">
         <div class="footer-brand">
             <span> ScoutWare IT</span>
-            <p>&copy; ScoutWare IT official, IT infrastructure by <b>Xiao Think</b>;</p>
+            <p>&copy; ScoutWare IT official, constructed by <b>Xiao Think</b>;</p>
         </div>
         <div class="contact">
             <a href="https://github.com/Itsution/">Github</a>

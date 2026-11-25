@@ -23,8 +23,7 @@
             <!-- Main Content -->
             <main class="content">
                 <div class="page-title">
-                    <h1>Ringkasan Inventaris TI</h1>
-                    <p>Pantau jumlah perangkat, hasil pemindaian SNMP, dan status peminjaman.</p>
+                    <h3>Ringkasan Inventaris TI</h3>
                 </div>
 
                 <div class="cards">
@@ -63,26 +62,27 @@
                                 <td>Syafiq</td>
                                 <td>Laptop Dell XPS 15</td>
                                 <td>16 Nov 2026</td>
-                                <td><span class="badge">Pending</span></td>
+                                <td><span class="badge-yellow">Pending</span></td>
                                 <td>
-                                    <button type="button" class="btn btn-yes">Setujui</button>
-                                    <button type="button" class="btn btn-no">Tolak</button>
+                                    <button type="button" class="btn">Setujui</button>
+                                    <button type="button" class="btn-hapus">Tolak</button>
                                 </td>
                             </tr>
                             <tr>
                                 <td>Tio</td>
                                 <td>Router MikroTik RB2011</td>
                                 <td>15 Nov 2026</td>
-                                <td><span class="badge">Pending</span></td>
+                                <td><span class="badge-yellow">Pending</span></td>
                                 <td>
-                                    <button type="button" class="btn btn-yes">Setujui</button>
-                                    <button type="button" class="btn btn-no">Tolak</button>
+                                    <button type="button" class="btn">Setujui</button>
+                                    <button type="button" class="btn-hapus">Tolak</button>
                                 </td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </main>
+
             <?php
             include './includes/footer.php';
             ?>
