@@ -22,7 +22,50 @@
 
             <!-- Main Content -->
             <main class="content">
-                
+                <div class="page-title">
+                    <h3>Peminjaman Perangkat</h3>
+                </div>
+                <div class="table-container" style="margin-top:0;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>PENGGUNA</th>
+                                <th>PERANGKAT</th>
+                                <th>PERIODE</th>
+                                <th>ALASAN</th>
+                                <th>STATUS</th>
+                                <th>AKSI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="user-cell">
+                                        <div>
+                                            <strong>Tio</strong>
+                                            <p>tio123@gmail.com</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <strong>Axioo 123</strong>
+                                    <p>192.168.1.50</p>
+                                </td>
+                                <td>
+                                    <strong>1 Oktober 2026 - 2 Oktober 2026</strong>
+                                    <p>Durasi: 1 hari</p>
+                                </td>
+                                <td>When yah... punya sendiri</td>
+                                <td>
+                                    <span class="badge-red">Terlambat</span>
+                                </td>
+                                <td>
+                                    <button type="button" class="btn">Tombol</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </main>
             <?php
             include './includes/footer.php';

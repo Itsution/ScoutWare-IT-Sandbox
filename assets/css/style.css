@@ -273,15 +273,10 @@ footer {
     margin-bottom: 24px;
 }
 
-.page-title h1 {
+.page-title h3 {
     font-size: 22px;
     font-weight: 700;
     margin-bottom: 4px;
-}
-
-.page-title p {
-    font-size: 14px;
-    color: #64748b;
 }
 
 .cards {
@@ -315,6 +310,7 @@ footer {
   border: 1px solid #e2e8f0;
   border-radius: 12px;
   padding: 24px;
+  margin-bottom: 20px;
 }
 
 .box h3 {
@@ -343,39 +339,262 @@ th {
   text-transform: uppercase;
 }
 
-.badge {
+.badge-red {
   padding: 4px 10px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 600;
-  background-color: #fef3c7;
-  color: #92400e;
+  background-color: #ffe1e1;
+  color: #ff0000 ;
+}
+
+.badge-green {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.badge-yellow {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #fff6d9;
+  color: #ffc107;
 }
 
 .btn {
-  padding: 6px 12px;
+  padding: 10px 15px;
   border-radius: 6px;
   font-size: 12px;
   font-weight: 600;
   border: none;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
-}
-
-.btn-yes {
-  background-color: #1f2937;
+  border: 1px solid #031d14;
+  background-color: #031d14;
   color: #ffffff;
 }
 
-.btn-yes:hover {
+.btn:hover {
+  border: 1px solid #031d14;
+  background-color: #ffffff;
+  color: #031d14;
+}
+
+.btn-hapus {
+  padding: 10px 15px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  border: 1px solid #ce2f21;
+  background-color: #ce2f21;
+  color: #ffffff;
+}
+
+.btn-hapus:hover {
+  border: 1px solid #ce2f21;
+  background-color: #ffffff;
+  color: #ce2f21;
+}
+
+/* SNMP DISCOVERY */
+.discovery-card {
+  margin-bottom: 24px;
+}
+
+.card-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.card-header-flex h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #031d14;
+}
+
+.scan-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: end;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-tambah {
+  margin-bottom: 10px;
+}
+
+.form-tambah label,
+.form-group label,
+.scan-options label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background-color: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  outline: none;
+}
+
+.form-control:focus {
+  border-color: #031d14;
+}
+
+.scan-options small {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.scan-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-large {
+  padding: 12px 20px;
+}
+
+.scan-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.scan-options .form-control {
+  width: auto;
+  min-width: 260px;
+}
+
+.table-container {
+  padding: 24px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  margin-top: 24px;
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.table-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.table-title h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.text-muted {
+  color: #64748b;
+}
+
+.text-sm {
+  font-size: 12px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.data-table th {
+  padding: 13px 14px;
+  background-color: #f8fafc;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.data-table td {
+  padding: 14px;
+  color: #334155;
+  font-size: 13px;
+}
+
+.data-table .empty-state {
+  padding: 30px;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.table-footer-action {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+}
+
+/* FOOTER */
+footer {
   background-color: #031d14;
 }
 
-.btn-no {
-  background-color: #f8fafc;
-  color: #1f2937;
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
 }
 
-.btn-no:hover {
-  background-color: #fee2e2;
+.footer-brand {
+  padding-left: 40px;
+  display: flex;
+  align-items: center;
+}
+
+.footer span {
+  color: white;
+  font-weight: 600;
+  padding-left: 6px;
+  padding-right: 40px;
+}
+
+.footer p {
+  color: white;
+}
+
+.footer .contact a {
+  text-decoration: none;
+  color: white;
+  padding: 10px;
+  font-weight: 600;
+  cursor: pointer;
 }

@@ -22,8 +22,52 @@
 
             <!-- Main Content -->
             <main class="content">
-                
+                <div class="page-title">
+                    <h3>Maintenance</h3>
+                </div>
+
+                <div class="table-container" style="margin-top:0;">
+                    <div class="table-header">
+                        <div class="table-title">
+                            <h2>Catatan Perbaikan</h2>
+                        </div>
+                    </div>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>PERANGKAT</th>
+                                <th>TANGGAL</th>
+                                <th>DESKRIPSI</th>
+                                <th>KELAYAKAN</th>
+                                <th>BIAYA</th>
+                                <th>STATUS PERANGKAT</th>
+                                <th>AKSI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <strong>Nama System</strong>
+                                    <p>ip address</p>
+                                </td>
+                                <td>tanggal rusak</td>
+                                <td>deskripsi</td>
+                                <td><span>status kelayakan</span></td>
+                                <td>biaya servis</td>
+                                <td><span class="badge-green">Success</span></td>
+                                <td>
+                                    <div class="action-cell">
+                                        <button type="button" class="btn">Edit</button>
+                                        <button type="button" class="btn-hapus">Hapus</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </main>
+
             <?php
             include './includes/footer.php';
             ?>
