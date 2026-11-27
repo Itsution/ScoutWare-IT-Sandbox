@@ -120,6 +120,7 @@
         .btn-primary {
             width: 100%;
             padding: 16px;
+            margin-bottom: 5px;
             background: #031d14;
             color: white;
             border: none;
@@ -134,7 +135,37 @@
         .btn-primary:hover {
             background: #ffffff;
             color: #031d14;
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 16px;
+            margin-bottom: 5px;
+            background: #ffffff;
+            color: white;
+            border: none;
+            border-radius: 10px;
             border: 2px solid #031d14;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #031d14;
+            color: #ffffff;
+        }
+
+        .btn-secondary a {
+            text-decoration: none;
+            color: #031d14;
+        }
+
+        .btn-secondary a:hover {
+            text-decoration: none;
+            color: #ffffff;
+            border: #031d14;
         }
 
         .auth-footer {
@@ -174,15 +205,18 @@
                     <div class="form-group">
                         <label>Email Address</label>
                         <input type="email" name="email"
-                            required placeholder="admin@inventaris.local">
+                            placeholder="admin@inventaris.local">
                     </div>
                     <div class="form-group">
                         <label>Password</label>
                         <input type="password" name="password"
-                            required placeholder="Masukkan password">
+                            placeholder="Masukkan password">
                     </div>
                     <button type="submit" class="btn-primary">
                         Sign In
+                    </button>
+                    <button class="btn-secondary">
+                        <a href="./" >Back</a>
                     </button>
                 </form>
             </div>

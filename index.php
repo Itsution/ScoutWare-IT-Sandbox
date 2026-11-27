@@ -341,7 +341,7 @@
                     di jaringan anda secara instan menggunakan teknologi SNMP Auto-Discovery.
                 </p>
                 <span>Show more fatures with login <i class="fa-solid fa-circle-arrow-down"></i></span>
-                <a href="" class="tombol-cta">Login</a>
+                <a href="./login.php" class="tombol-cta">Login</a>
             </div>
             <div class="cta-image">
                 <img src="./assets/img/maintenance-image.jpg" class="maintenance-image">
@@ -443,18 +443,13 @@
                     </div>
                 </div>
                 <div class="dashboard-btn">
-                    <a href="./dashboard.php">Dashboard <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="./login.php">Dashboard <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
             </div>
         </section>
 
         <hr>
         <section class="about" id="about">
-            <!-- <div class="header">
-                <span>/about</span>
-                <h3>Why Choose ScoutWare IT?</h3>
-                <p>Kenapa sih kita harus memilih <b>ScoutWare IT</b> untuk maintenance Perangkat IT kita?</p>
-            </div> -->
             <div class="right-content">
                 <h3>About Us</h3>
                 <p>
