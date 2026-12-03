@@ -1,3 +1,10 @@
+<?php
+require_once './config/connection.php';
+
+$query = mysqli_query($conn, "SELECT * FROM users ORDER BY id DESC");
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -26,6 +33,8 @@
                     <h3>User</h3>
                 </div>
 
+                <!-- bikin section edit user -->
+
                 <div class="box">
                     <h3>Pantau Pengguna</h3>
                     <table>
@@ -39,26 +48,19 @@
                             </tr>
                         </thead>
                         <tbody>
+                            <?php $i = 1; ?>
+                            <?php while ($user = mysqli_fetch_assoc($query)) : ?>
                             <tr>
-                                <td>1</td>
-                                <td>Budi Pratama</td>
-                                <td>budi01gamink@gmail.com</td>
-                                <td>Admin</td>
+                                <td><?= $i++; ?></td>
+                                <td><?= htmlspecialchars($user['nama_panjang']) ?></td>
+                                <td><?= htmlspecialchars($user['email']) ?></td>
+                                <td><?= $user['role'] ?></td>
                                 <td>
                                     <button type="button" class="btn">Edit</button> 
                                     <button type="button" class="btn-hapus">Hapus</button> 
                                 </td>
                             </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>Andi Setiawan</td>
-                                <td>andi123@gmail.com</td>
-                                <td>User</td>
-                                <td>
-                                    <button type="button" class="btn">Edit</button> 
-                                    <button type="button" class="btn-hapus">Hapus</button> 
-                                </td>
-                            </tr>
+                            <?php endwhile; ?>
                         </tbody>
                     </table>
                 </div>
