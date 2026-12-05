@@ -32,7 +32,7 @@
                                 <th>PENGGUNA</th>
                                 <th>PERANGKAT</th>
                                 <th>PERIODE</th>
-                                <th>ALASAN</th>
+                                <th>KETERANGAN</th>
                                 <th>STATUS</th>
                                 <th>AKSI</th>
                             </tr>
@@ -60,7 +60,8 @@
                                     <span class="badge-red">Terlambat</span>
                                 </td>
                                 <td>
-                                    <button type="button" class="btn">Tombol</button>
+                                    <button type="button" class="btn">Setuju</button>
+                                    <button type="button" class="btn-hapus">Tolak</button>
                                 </td>
                             </tr>
                         </tbody>

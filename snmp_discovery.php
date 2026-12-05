@@ -36,14 +36,6 @@
                             <label for="scanEnd">IP Akhir</label>
                             <input type="text" id="scanEnd" class="form-control" placeholder="mis. 192.168.1.254">
                         </div>
-                        <div class="form-group">
-                            <label for="scanCommunity">Community String (SNMP V2c)</label>
-                            <select class="form-control" name="" id="">
-                                <option hidden>-= Pilih Salah Satu =-</option>
-                                <option value="public">Public</option>
-                                <option value="private">Private</option>
-                            </select>
-                        </div>
                         <div class="form-group flex-bottom">
                             <div class="scan-buttons">
                                 <button type="button" class="btn" id="btnStartScan">Mulai Pindai</button>

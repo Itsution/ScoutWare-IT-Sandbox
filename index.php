@@ -109,13 +109,13 @@
             padding: 15px 50px;
             margin-top: 10px;
             border-radius: 5px 15px;
-            border: 3px solid #031d14;
+            border: 2px solid #031d14;
         }
         .tombol-cta:hover {
             transition: all 0.3s ease-in-out;
             background-color: #ffffff;
             color: black;
-            border: 3px solid #031d14;
+            border: 2px solid #031d14;
         }
         .features {
             display: block;
