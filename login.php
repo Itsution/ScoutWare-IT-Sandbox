@@ -1,9 +1,9 @@
 
 <?php
-session_start();
+require_once "./includes/auth.php";
 
-if (isset($_SESSION['user_id'])) {
-    header("Location: dashboard.php");
+if (isset($_SESSION['user_id'], $_SESSION['role'])) {
+    header("Location: " . getHomeByRole($_SESSION['role']));
     exit;
 }
 
@@ -43,7 +43,7 @@ if (isset($_POST['login'])) {
 
                 mysqli_stmt_close($statement);
 
-                header("Location: dashboard.php");
+                header("Location: " . getHomeByRole($user['role']));
                 exit;
 
             } else {

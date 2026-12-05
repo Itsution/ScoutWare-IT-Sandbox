@@ -30,6 +30,15 @@ function getDevAuthConfig(): array
 }
 
 /**
+ * Mengembalikan halaman utama sesuai role pengguna.
+ */
+function getHomeByRole(?string $role = null): string
+{
+    $activeRole = $role ?? ($_SESSION['role'] ?? 'user');
+    return ($activeRole === 'admin') ? 'dashboard.php' : 'katalog.php';
+}
+
+/**
  * Memastikan pengguna sudah login dan memiliki role yang diizinkan.
  * Jika $dev_auto_login bernilai true di config/local.php, session dummy diisi otomatis
  * dan pengalihan paksa ke login.php dinonaktifkan sementara.
@@ -55,7 +64,8 @@ function requireAuth(array $allowedRoles = []): void
     }
 
     if (!empty($allowedRoles) && !in_array($_SESSION['role'], $allowedRoles, true)) {
-        header("Location: dashboard.php?error=forbidden");
+        $targetHome = getHomeByRole($_SESSION['role']);
+        header("Location: " . $targetHome . "?error=forbidden");
         exit;
     }
 }

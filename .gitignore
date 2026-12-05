@@ -1,1 +1,9 @@
+# Konfigurasi lokal & environment
 config/local.php
+
+# File instruksi AI lokal
+GEMINI.md
+AGENTS.md
+
+# Draf laporan sementara
+laporan/

@@ -2,14 +2,15 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1:3306
--- Generation Time: Dec 05, 2026 at 15:55 PM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- Host: 127.0.0.1
+-- Waktu pembuatan: 05 Des 2026 pada 12.54
+-- Versi server: 10.4.32-MariaDB
+-- Versi PHP: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
+
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -23,53 +24,7 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
--- Table structure for table `users`
---
-
-CREATE TABLE `users` (
-  `id` int(11) NOT NULL,
-  `nama_panjang` varchar(120) NOT NULL,
-  `email` varchar(120) NOT NULL,
-  `password` varchar(255) NOT NULL,
-  `role` enum('user','admin') NOT NULL DEFAULT 'user'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `users`
---
-
-INSERT INTO `users` (`id`, `nama_panjang`, `email`, `password`, `role`) VALUES
-(3, 'Tio Kistianto', 'tio123@gmail.com', '$2y$10$mFWtj0D1rnNdIgXomAoZUOxJ8o8kNslmwGEy/YT07jGoeEBmtzkdy', 'user'),
-(4, 'Admin', 'adminkece@gmail.com', '$2y$10$wgM1D4UTMAYqs5XeFza3auyXd/G1u6kw.n.VsT4Ryf8TflOyybCiW', 'admin');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `kategori`
---
-
-CREATE TABLE `kategori` (
-  `id_kategori` int(11) NOT NULL,
-  `nama_kategori` varchar(120) NOT NULL,
-  `keterangan` text DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `lokasi`
---
-
-CREATE TABLE `lokasi` (
-  `id_lokasi` int(11) NOT NULL,
-  `nama_lokasi` varchar(120) NOT NULL,
-  `penanggung_jawab` varchar(120) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `aset`
+-- Struktur dari tabel `aset`
 --
 
 CREATE TABLE `aset` (
@@ -86,10 +41,20 @@ CREATE TABLE `aset` (
   `status_aset` enum('tersedia','dipakai','maintenance','afkir') NOT NULL DEFAULT 'tersedia'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data untuk tabel `aset`
+--
+
+INSERT INTO `aset` (`id_aset`, `id_kategori`, `id_lokasi`, `asset_tag`, `nama_perangkat`, `ip_address`, `mac_address`, `harga_beli`, `tanggal_pengadaan`, `masa_garansi`, `status_aset`) VALUES
+(2, 5, 2, 'AST-0004', 'SRV-Proxmox-Node01', '192.168.1.20', 'B4:2E:99:A1:77:20', 0.00, '2026-12-05', '2027-12-05', 'maintenance'),
+(3, 4, 1, 'AST-0003', 'AP-Unifi-RuangServer', '192.168.1.10', '74:83:C2:99:18:10', 0.00, '2026-12-05', '2027-12-05', 'tersedia'),
+(4, 3, 3, 'AST-0002', 'SW-Cisco-2960-Lab1', '192.168.1.2', '00:1A:2B:3C:4D:02', 0.00, '2026-12-05', '2027-12-05', 'tersedia'),
+(5, 2, 1, 'AST-0001', 'GW-MikroTik-RB2011', '192.168.1.1', 'DC:2C:6E:10:44:01', 0.00, '2026-12-05', '2027-12-05', 'dipakai');
+
 -- --------------------------------------------------------
 
 --
--- Table structure for table `draft_aset`
+-- Struktur dari tabel `draft_aset`
 --
 
 CREATE TABLE `draft_aset` (
@@ -103,10 +68,65 @@ CREATE TABLE `draft_aset` (
   `status_verifikasi` enum('pending','verified','rejected') NOT NULL DEFAULT 'pending'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data untuk tabel `draft_aset`
+--
+
+INSERT INTO `draft_aset` (`id_draf`, `ip_address`, `mac_address`, `hostname`, `tipe_perangkat`, `uptime`, `status_koneksi`, `status_verifikasi`) VALUES
+(1, '192.168.1.1', 'DC:2C:6E:10:44:01', 'GW-MikroTik-RB2011', 'Router', '14 days, 06:22:10', 'online', 'verified'),
+(2, '192.168.1.2', '00:1A:2B:3C:4D:02', 'SW-Cisco-2960-Lab1', 'Switch', '32 days, 11:05:44', 'online', 'verified'),
+(3, '192.168.1.10', '74:83:C2:99:18:10', 'AP-Unifi-RuangServer', 'Access Point', '7 days, 19:40:12', 'online', 'verified'),
+(4, '192.168.1.20', 'B4:2E:99:A1:77:20', 'SRV-Proxmox-Node01', 'Server', '45 days, 02:15:09', 'online', 'verified');
+
 -- --------------------------------------------------------
 
 --
--- Table structure for table `pemeliharaan`
+-- Struktur dari tabel `kategori`
+--
+
+CREATE TABLE `kategori` (
+  `id_kategori` int(11) NOT NULL,
+  `nama_kategori` varchar(120) NOT NULL,
+  `keterangan` text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data untuk tabel `kategori`
+--
+
+INSERT INTO `kategori` (`id_kategori`, `nama_kategori`, `keterangan`) VALUES
+(2, 'Router', ''),
+(3, 'Switch', ''),
+(4, 'Access Point', ''),
+(5, 'Server', ''),
+(6, 'Laptop', ''),
+(7, 'PC', '');
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `lokasi`
+--
+
+CREATE TABLE `lokasi` (
+  `id_lokasi` int(11) NOT NULL,
+  `nama_lokasi` varchar(120) NOT NULL,
+  `penanggung_jawab` varchar(120) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data untuk tabel `lokasi`
+--
+
+INSERT INTO `lokasi` (`id_lokasi`, `nama_lokasi`, `penanggung_jawab`) VALUES
+(1, 'Ruang Lab 2', 'Dosen Syafiq'),
+(2, 'Ruang Server', 'Pak Yosua'),
+(3, 'Ruang Lab 1', 'Bro Tama');
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `pemeliharaan`
 --
 
 CREATE TABLE `pemeliharaan` (
@@ -120,10 +140,17 @@ CREATE TABLE `pemeliharaan` (
   `status_perbaikan` enum('menunggu','diproses','selesai') NOT NULL DEFAULT 'menunggu'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data untuk tabel `pemeliharaan`
+--
+
+INSERT INTO `pemeliharaan` (`id_pemeliharaan`, `id_aset`, `id_user`, `tgl_lapor`, `deskripsi`, `tindakan`, `biaya_servis`, `status_perbaikan`) VALUES
+(2, 2, 4, '2026-12-05', 'Server down', 'cek log dan status server', 0.00, 'menunggu');
+
 -- --------------------------------------------------------
 
 --
--- Table structure for table `peminjaman`
+-- Struktur dari tabel `peminjaman`
 --
 
 CREATE TABLE `peminjaman` (
@@ -138,30 +165,40 @@ CREATE TABLE `peminjaman` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
+-- Dumping data untuk tabel `peminjaman`
+--
+
+INSERT INTO `peminjaman` (`id_peminjaman`, `id_aset`, `id_user`, `tgl_peminjaman`, `tgl_kembali_rencana`, `tgl_realisasi`, `keterangan`, `status`) VALUES
+(1, 5, 5, '2026-12-05', '2026-12-19', NULL, 'untuk latihan', 'disetujui');
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `users`
+--
+
+CREATE TABLE `users` (
+  `id` int(11) NOT NULL,
+  `nama_panjang` varchar(120) NOT NULL,
+  `email` varchar(120) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `role` enum('user','admin') NOT NULL DEFAULT 'user'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data untuk tabel `users`
+--
+
+INSERT INTO `users` (`id`, `nama_panjang`, `email`, `password`, `role`) VALUES
+(4, 'Admin', 'adminkece@gmail.com', '$2y$10$wgM1D4UTMAYqs5XeFza3auyXd/G1u6kw.n.VsT4Ryf8TflOyybCiW', 'admin'),
+(5, 'ayam', 'ayam@scoutware.it', '$2y$10$z1A0YsWsVHRbGMiEDYFHM.cACYLBjaAU1eUrKr5iN1LqbKTuF666a', 'user');
+
+--
 -- Indexes for dumped tables
 --
 
 --
--- Indexes for table `users`
---
-ALTER TABLE `users`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `email` (`email`);
-
---
--- Indexes for table `kategori`
---
-ALTER TABLE `kategori`
-  ADD PRIMARY KEY (`id_kategori`);
-
---
--- Indexes for table `lokasi`
---
-ALTER TABLE `lokasi`
-  ADD PRIMARY KEY (`id_lokasi`);
-
---
--- Indexes for table `aset`
+-- Indeks untuk tabel `aset`
 --
 ALTER TABLE `aset`
   ADD PRIMARY KEY (`id_aset`),
@@ -169,13 +206,25 @@ ALTER TABLE `aset`
   ADD KEY `id_lokasi` (`id_lokasi`);
 
 --
--- Indexes for table `draft_aset`
+-- Indeks untuk tabel `draft_aset`
 --
 ALTER TABLE `draft_aset`
   ADD PRIMARY KEY (`id_draf`);
 
 --
--- Indexes for table `pemeliharaan`
+-- Indeks untuk tabel `kategori`
+--
+ALTER TABLE `kategori`
+  ADD PRIMARY KEY (`id_kategori`);
+
+--
+-- Indeks untuk tabel `lokasi`
+--
+ALTER TABLE `lokasi`
+  ADD PRIMARY KEY (`id_lokasi`);
+
+--
+-- Indeks untuk tabel `pemeliharaan`
 --
 ALTER TABLE `pemeliharaan`
   ADD PRIMARY KEY (`id_pemeliharaan`),
@@ -183,7 +232,7 @@ ALTER TABLE `pemeliharaan`
   ADD KEY `id_user` (`id_user`);
 
 --
--- Indexes for table `peminjaman`
+-- Indeks untuk tabel `peminjaman`
 --
 ALTER TABLE `peminjaman`
   ADD PRIMARY KEY (`id_peminjaman`),
@@ -191,76 +240,82 @@ ALTER TABLE `peminjaman`
   ADD KEY `id_user` (`id_user`);
 
 --
--- AUTO_INCREMENT for dumped tables
---
-
---
--- AUTO_INCREMENT for table `users`
+-- Indeks untuk tabel `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `email` (`email`);
 
 --
--- AUTO_INCREMENT for table `kategori`
+-- AUTO_INCREMENT untuk tabel yang dibuang
 --
-ALTER TABLE `kategori`
-  MODIFY `id_kategori` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `lokasi`
---
-ALTER TABLE `lokasi`
-  MODIFY `id_lokasi` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT for table `aset`
+-- AUTO_INCREMENT untuk tabel `aset`
 --
 ALTER TABLE `aset`
-  MODIFY `id_aset` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_aset` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
--- AUTO_INCREMENT for table `draft_aset`
+-- AUTO_INCREMENT untuk tabel `draft_aset`
 --
 ALTER TABLE `draft_aset`
-  MODIFY `id_draf` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_draf` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
--- AUTO_INCREMENT for table `pemeliharaan`
+-- AUTO_INCREMENT untuk tabel `kategori`
+--
+ALTER TABLE `kategori`
+  MODIFY `id_kategori` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
+-- AUTO_INCREMENT untuk tabel `lokasi`
+--
+ALTER TABLE `lokasi`
+  MODIFY `id_lokasi` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT untuk tabel `pemeliharaan`
 --
 ALTER TABLE `pemeliharaan`
-  MODIFY `id_pemeliharaan` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_pemeliharaan` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- AUTO_INCREMENT for table `peminjaman`
+-- AUTO_INCREMENT untuk tabel `peminjaman`
 --
 ALTER TABLE `peminjaman`
-  MODIFY `id_peminjaman` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_peminjaman` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- Constraints for dumped tables
+-- AUTO_INCREMENT untuk tabel `users`
+--
+ALTER TABLE `users`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- Ketidakleluasaan untuk tabel pelimpahan (Dumped Tables)
 --
 
 --
--- Constraints for table `aset`
+-- Ketidakleluasaan untuk tabel `aset`
 --
 ALTER TABLE `aset`
   ADD CONSTRAINT `aset_ibfk_1` FOREIGN KEY (`id_kategori`) REFERENCES `kategori` (`id_kategori`),
   ADD CONSTRAINT `aset_ibfk_2` FOREIGN KEY (`id_lokasi`) REFERENCES `lokasi` (`id_lokasi`);
 
 --
--- Constraints for table `pemeliharaan`
+-- Ketidakleluasaan untuk tabel `pemeliharaan`
 --
 ALTER TABLE `pemeliharaan`
   ADD CONSTRAINT `pemeliharaan_ibfk_1` FOREIGN KEY (`id_aset`) REFERENCES `aset` (`id_aset`),
   ADD CONSTRAINT `pemeliharaan_ibfk_2` FOREIGN KEY (`id_user`) REFERENCES `users` (`id`);
 
 --
--- Constraints for table `peminjaman`
+-- Ketidakleluasaan untuk tabel `peminjaman`
 --
 ALTER TABLE `peminjaman`
   ADD CONSTRAINT `peminjaman_ibfk_1` FOREIGN KEY (`id_aset`) REFERENCES `aset` (`id_aset`),
   ADD CONSTRAINT `peminjaman_ibfk_2` FOREIGN KEY (`id_user`) REFERENCES `users` (`id`);
-
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
