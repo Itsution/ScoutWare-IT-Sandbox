@@ -2,49 +2,60 @@
 <?php
 session_start();
 
+if (isset($_SESSION['user_id'])) {
+    header("Location: dashboard.php");
+    exit;
+}
+
 require_once "./config/connection.php";
 
 $error = "";
 
 if (isset($_POST['login'])) {
 
-    $email = trim($_POST['email']);
-    $password = $_POST['password'];
+    $email = trim($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
 
-    $query = "SELECT * FROM users WHERE email = ?";
+    if ($email === '' || $password === '') {
+        $error = "Email dan password wajib diisi.";
+    } else {
+        $query = "SELECT id, nama_panjang, email, password, role FROM users WHERE email = ? LIMIT 1";
 
-    $statement = mysqli_prepare($conn, $query);
+        $statement = mysqli_prepare($conn, $query);
 
-    if (!$statement) {
-        die("Query gagal: " . mysqli_error($conn));
-    }
-
-    mysqli_stmt_bind_param($statement, "s", $email);
-    mysqli_stmt_execute($statement);
-
-    $result = mysqli_stmt_get_result($statement);
-
-    if ($user = mysqli_fetch_assoc($result)) {
-
-        if (password_verify($password, $user['password'])) {
-            $_SESSION['user_id'] = $user['id'];
-            $_SESSION['full_name'] = $user['nama_panjang'];
-            $_SESSION['email'] = $user['email'];
-
-            mysqli_stmt_close($statement);
-
-            header("Location: dashboard.php");
-            exit;
-
-        } else {
-            $error = "Password yang Anda masukkan salah.";
+        if (!$statement) {
+            die("Query gagal: " . mysqli_error($conn));
         }
 
-    } else {
-        $error = "Email tidak ditemukan.";
-    }
+        mysqli_stmt_bind_param($statement, "s", $email);
+        mysqli_stmt_execute($statement);
 
-    mysqli_stmt_close($statement);
+        $result = mysqli_stmt_get_result($statement);
+
+        if ($user = mysqli_fetch_assoc($result)) {
+
+            if (password_verify($password, $user['password'])) {
+                session_regenerate_id(true);
+                $_SESSION['user_id'] = $user['id'];
+                $_SESSION['full_name'] = $user['nama_panjang'];
+                $_SESSION['email'] = $user['email'];
+                $_SESSION['role'] = $user['role'];
+
+                mysqli_stmt_close($statement);
+
+                header("Location: dashboard.php");
+                exit;
+
+            } else {
+                $error = "Password yang Anda masukkan salah.";
+            }
+
+        } else {
+            $error = "Email tidak ditemukan.";
+        }
+
+        mysqli_stmt_close($statement);
+    }
 }
 ?>
 
@@ -176,6 +187,7 @@ if (isset($_POST['login'])) {
         }
 
         .form-group input {
+            box-sizing: border-box;
             width: 100%;
             padding: 15px;
             border: 1px solid #ddd;
@@ -200,7 +212,7 @@ if (isset($_POST['login'])) {
             align-items: center;
         }
 
-        .password-w rapper input {
+        .password-wrapper input {
             width: 100%;
             padding-right: 45px;
         }
@@ -298,13 +310,15 @@ if (isset($_POST['login'])) {
                     <div class="form-group">
                         <label>Email Address</label>
                         <input type="email" name="email"
+                            required
+                            value="<?= htmlspecialchars($_POST['email'] ?? ''); ?>"
                             placeholder="admin@inventaris.local">
                     </div>
                     <div class="form-group">
                         <label>Password</label>
                         <div class="password-wrapper">
                             <input type="password" name="password" id="password"
-                                required placeholder="Buat password">
+                                required placeholder="Masukkan password">
 
                             <i class="fa-solid fa-eye toggle-password"
                                 id="togglePassword"></i>

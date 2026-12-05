@@ -1,3 +1,7 @@
+<?php
+require_once './includes/auth.php';
+requireAuth();
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -25,6 +29,12 @@
                 <div class="page-title">
                     <h3>Ringkasan Inventaris TI</h3>
                 </div>
+
+                <?php if (isset($_GET['error']) && $_GET['error'] === 'forbidden') : ?>
+                    <div class="alert-error">
+                        Anda tidak memiliki hak akses untuk membuka halaman tersebut.
+                    </div>
+                <?php endif; ?>
 
                 <div class="cards">
                     <div class="card">

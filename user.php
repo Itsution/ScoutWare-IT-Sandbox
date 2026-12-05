@@ -1,4 +1,6 @@
 <?php
+require_once './includes/auth.php';
+requireAuth(['admin']);
 require_once './config/connection.php';
 
 $query = mysqli_query($conn, "SELECT * FROM users ORDER BY id DESC");

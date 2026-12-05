@@ -1,3 +1,7 @@
+<?php
+require_once './includes/auth.php';
+requireAuth();
+?>
 <!DOCTYPE html>
 <html lang="en">
 

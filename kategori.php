@@ -1,3 +1,7 @@
+<?php
+require_once './includes/auth.php';
+requireAuth(['admin']);
+?>
 <!DOCTYPE html>
 <html lang="en">
 

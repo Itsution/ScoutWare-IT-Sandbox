@@ -1,39 +1,79 @@
 <?php
+session_start();
+
+if (isset($_SESSION['user_id'])) {
+    header("Location: dashboard.php");
+    exit;
+}
+
 require_once "./config/connection.php";
+
+$error = "";
 
 if (isset($_POST['register'])) {
 
-    $full_name = trim($_POST['full_name']);
-    $email = trim($_POST['email']);
-    $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+    $full_name = trim($_POST['full_name'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $raw_password = $_POST['password'] ?? '';
 
-    $query = "INSERT INTO users (nama_panjang, email, password) VALUES (?, ?, ?)";
-
-    $statement = mysqli_prepare($conn, $query);
-
-    if (!$statement) {
-        die("Query gagal: " . mysqli_error($conn));
-    }
-
-    mysqli_stmt_bind_param(
-        $statement,
-        "sss",
-        $full_name,
-        $email,
-        $password
-    );
-
-    if (mysqli_stmt_execute($statement)) {
-
-        mysqli_stmt_close($statement);
-
-        header("Location: dashboard.php");
-        exit;
+    if ($full_name === '' || $email === '' || $raw_password === '') {
+        $error = "Semua kolom wajib diisi.";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $error = "Format email tidak valid.";
     } else {
-        echo "Registrasi gagal: " . mysqli_stmt_error($statement);
-    }
+        $checkStmt = mysqli_prepare($conn, "SELECT id FROM users WHERE email = ? LIMIT 1");
+        if (!$checkStmt) {
+            die("Query gagal: " . mysqli_error($conn));
+        }
 
-    mysqli_stmt_close($statement);
+        mysqli_stmt_bind_param($checkStmt, "s", $email);
+        mysqli_stmt_execute($checkStmt);
+        mysqli_stmt_store_result($checkStmt);
+
+        if (mysqli_stmt_num_rows($checkStmt) > 0) {
+            $error = "Email sudah terdaftar. Silakan gunakan email lain atau masuk.";
+            mysqli_stmt_close($checkStmt);
+        } else {
+            mysqli_stmt_close($checkStmt);
+
+            $password = password_hash($raw_password, PASSWORD_DEFAULT);
+            $role = 'user';
+            $query = "INSERT INTO users (nama_panjang, email, password, role) VALUES (?, ?, ?, ?)";
+
+            $statement = mysqli_prepare($conn, $query);
+
+            if (!$statement) {
+                die("Query gagal: " . mysqli_error($conn));
+            }
+
+            mysqli_stmt_bind_param(
+                $statement,
+                "ssss",
+                $full_name,
+                $email,
+                $password,
+                $role
+            );
+
+            if (mysqli_stmt_execute($statement)) {
+                $user_id = mysqli_insert_id($conn);
+                mysqli_stmt_close($statement);
+
+                session_regenerate_id(true);
+                $_SESSION['user_id'] = $user_id;
+                $_SESSION['full_name'] = $full_name;
+                $_SESSION['email'] = $email;
+                $_SESSION['role'] = $role;
+
+                header("Location: dashboard.php");
+                exit;
+            } else {
+                $error = "Registrasi gagal: " . mysqli_stmt_error($statement);
+            }
+
+            mysqli_stmt_close($statement);
+        }
+    }
 }
 ?>
 
@@ -166,6 +206,7 @@ if (isset($_POST['register'])) {
         }
 
         .form-group input {
+            box-sizing: border-box;
             width: 100%;
             padding: 15px;
             border: 1px solid #ddd;
@@ -190,7 +231,7 @@ if (isset($_POST['register'])) {
             align-items: center;
         }
 
-        .password-w rapper input {
+        .password-wrapper input {
             width: 100%;
             padding-right: 45px;
         }
@@ -269,15 +310,22 @@ if (isset($_POST['register'])) {
                     <a href="login.php">Sign In</a>
                     <a href="register.php" class="active">Sign Up</a>
                 </div>
+                <?php if (!empty($error)) : ?>
+                    <p style="color: red; font-size: 13px;">
+                        <?= htmlspecialchars($error); ?>
+                    </p>
+                <?php endif; ?>
                 <form method="POST" action="register.php">
                     <div class="form-group">
                         <label>Full Name</label>
                         <input type="text" name="full_name"
+                            value="<?= htmlspecialchars($_POST['full_name'] ?? ''); ?>"
                             required placeholder="Masukkan nama lengkap">
                     </div>
                     <div class="form-group">
                         <label>Email Address</label>
                         <input type="email" name="email"
+                            value="<?= htmlspecialchars($_POST['email'] ?? ''); ?>"
                             required placeholder="Masukkan email">
                     </div>
                     <div class="form-group">
