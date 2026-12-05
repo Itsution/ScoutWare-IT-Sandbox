@@ -6,9 +6,15 @@ $initial = strtoupper(substr(trim($displayName), 0, 1) ?: 'U');
 <header>
     <div class="header">
         <div class="header-right">
-            <div class="icon">☰</div>
+            <button type="button" class="icon" id="sidebarToggle" aria-label="Buka atau tutup menu navigasi" title="Toggle Sidebar">
+                <i class="fa-solid fa-bars"></i>
+            </button>
             <div class="search">
-                <input type="text" name="search" id="search" class="search" placeholder="Search...">
+                <input type="text"
+                       name="search"
+                       id="globalSearchInput"
+                       data-role="<?= htmlspecialchars($displayRole, ENT_QUOTES); ?>"
+                       placeholder="<?= $displayRole === 'admin' ? 'Cari perangkat & tekan Enter...' : 'Cari katalog & tekan Enter...'; ?>">
             </div>
         </div>
         <div class="header-left">
