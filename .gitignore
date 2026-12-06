@@ -4,6 +4,7 @@ config/local.php
 # File instruksi AI lokal
 GEMINI.md
 AGENTS.md
+progress.md
 
 # Draf laporan sementara
 laporan/
